@@ -1,22 +1,30 @@
 # Sport Calendar
 
-A personal training calendar for the QMT-80 plan, with Garmin Connect workouts and activity history. Built with React, TypeScript and Vite; Supabase stores account settings and training data. Capacitor provides the Android app.
+A web and Android training planner for the Québec Mega Trail 80 km race. Use a rolling 12-week calendar to adjust workouts, send the revised plan to Garmin Connect and compare planned time and elevation gain with recorded activities.
+
+The app uses React, TypeScript and Vite. Supabase stores account settings and training data. Capacitor provides the Android app.
 
 Plan, move, swap and review sessions in the app. Changes are sent to Garmin Connect, with a visible confirmation or retry message. Strength sessions remain flexible within the week. The app also supports GPX activity imports, wellness history and training statistics.
 
 iCal feeds, calendar exports and Google Calendar synchronization have been removed. Google sign-in remains available through Supabase.
 
+## Try it without connecting an account
+
+Use Node.js 26 and npm from the repository root. The test suite uses simulated responses and needs no Garmin or Supabase credentials.
+
+```sh
+npm ci
+npm test -- src/server/garminRunLease.test.ts
+npm test
+npm run typecheck
+npm run build
+```
+
+The [workout synchronization tests](src/server/garminRunLease.test.ts) exercise conflicting requests and moved sessions. The full suite also covers scheduling and GPX imports. The [Android workflow](.github/workflows/build-apk.yml) runs tests and checks both the app and API types before packaging a debug APK.
+
 ## Development
 
 Install dependencies with `npm ci`, copy `.env.example` to `.env`, then run `npm run dev`. The development server handles the Garmin API locally.
-
-Before release, run:
-
-```sh
-npm run typecheck
-npm test
-npm run build
-```
 
 For Android, run `npm run cap:sync` and `npm run cap:open`.
 
